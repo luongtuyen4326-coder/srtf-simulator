@@ -1,4 +1,3 @@
-/** So sánh waiting time trung bình giữa FCFS, SJF, SRTF (điểm cộng). */
 export default function Compare({ rows }) {
   const max = Math.max(...rows.map((r) => r.wt), 1);
   const best = Math.min(...rows.map((r) => r.wt));

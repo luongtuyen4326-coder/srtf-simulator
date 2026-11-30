@@ -1,6 +1,5 @@
 import { colorOf } from '../colors.js';
 
-/** Trạng thái tại thời điểm t: CPU, ready queue, remaining từng tiến trình. */
 export default function StateView({ snapshot, processes, step }) {
   const finished = !snapshot;
   const remaining = snapshot ? snapshot.remaining : Object.fromEntries(processes.map((p) => [p.pid, 0]));
@@ -19,8 +18,7 @@ export default function StateView({ snapshot, processes, step }) {
           <span className="label">Ready queue</span>
           <div className="chips">
             {snapshot?.readyQueue.length
-              ? snapshot.readyQueue.map((pid) => (
-                  <span key={pid} className="chip" style={{ background: colorOf(pid) }}>{pid}</span>))
+              ? snapshot.readyQueue.map((pid) => <span key={pid} className="chip" style={{ background: colorOf(pid) }}>{pid}</span>)
               : <span className="hint">Trống</span>}
           </div>
         </div>

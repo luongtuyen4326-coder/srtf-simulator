@@ -8,12 +8,11 @@ const toInt = (v, min, max = 999) => {
   return Number.isNaN(n) ? min : Math.min(max, Math.max(min, n));
 };
 
-/** Nhập tay (thêm/xóa/sửa) + sinh ngẫu nhiên. Dữ liệu luôn hợp lệ: arrival ≥ 0, burst ≥ 1, số nguyên, tối đa 10 tiến trình. */
+/** Nhập tay (thêm/xóa/sửa) + sinh ngẫu nhiên. Arrival ≥ 0, burst ≥ 1, số nguyên, tối đa 10 tiến trình. */
 export default function ProcessForm({ processes, onChange }) {
   const [count, setCount] = useState(5);
   const [maxArrival, setMaxArrival] = useState(10);
   const [maxBurst, setMaxBurst] = useState(10);
-
   const edit = (i, field, min, v) =>
     onChange(processes.map((p, j) => (j === i ? { ...p, [field]: toInt(v, min) } : p)));
 
@@ -39,12 +38,9 @@ export default function ProcessForm({ processes, onChange }) {
       {processes.length === 0 && <p className="hint">Chưa có tiến trình. Thêm một tiến trình hoặc nạp dữ liệu mẫu.</p>}
       <div className="row">
         <button disabled={processes.length >= MAX}
-          onClick={() => onChange(reindex([...processes, { pid: '', arrival: 0, burst: 1 }]))}>
-          Thêm tiến trình
-        </button>
+          onClick={() => onChange(reindex([...processes, { pid: '', arrival: 0, burst: 1 }]))}>Thêm tiến trình</button>
         <button className="ghost" onClick={() => onChange(SAMPLE)}>Dữ liệu mẫu</button>
       </div>
-
       <h3>Sinh ngẫu nhiên</h3>
       <div className="grid3">
         <label>Số tiến trình<input type="number" min="1" max={MAX} value={count}
@@ -54,9 +50,7 @@ export default function ProcessForm({ processes, onChange }) {
         <label>Burst tối đa<input type="number" min="1" value={maxBurst}
           onChange={(e) => setMaxBurst(toInt(e.target.value, 1, 30))} /></label>
       </div>
-      <button className="accent" onClick={() => onChange(generateRandom({ count, maxArrival, maxBurst }))}>
-        Tạo ngẫu nhiên
-      </button>
+      <button className="accent" onClick={() => onChange(generateRandom({ count, maxArrival, maxBurst }))}>Tạo ngẫu nhiên</button>
     </div>
   );
 }

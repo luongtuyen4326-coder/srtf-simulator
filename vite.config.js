@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// QUAN TRỌNG khi deploy GitHub Pages:
-// đổi 'srtf-simulator' thành đúng TÊN REPO của nhóm, nếu không trang sẽ trắng.
+// Tên repo GitHub của nhóm (khớp từng ký tự, phân biệt hoa thường).
 const REPO_NAME = 'srtf-cpu-simulator';
 
 export default defineConfig(({ command }) => ({

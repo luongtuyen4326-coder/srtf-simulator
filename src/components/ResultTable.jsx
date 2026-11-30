@@ -1,4 +1,3 @@
-/** Bảng kết quả: hiện giá trị của tiến trình khi nó đã hoàn thành (ct ≤ t). */
 export default function ResultTable({ processes, metrics, step }) {
   return (
     <div className="card">
@@ -12,15 +11,12 @@ export default function ResultTable({ processes, metrics, step }) {
             return (
               <tr key={p.pid}>
                 <td><b>{p.pid}</b></td><td>{p.arrival}</td><td>{p.burst}</td>
-                <td>{done ? r.ct : '–'}</td><td>{done ? r.tat : '–'}</td>
-                <td>{done ? r.wt : '–'}</td><td>{done ? r.rt : '–'}</td>
+                <td>{done ? r.ct : '–'}</td><td>{done ? r.tat : '–'}</td><td>{done ? r.wt : '–'}</td><td>{done ? r.rt : '–'}</td>
               </tr>
             );
           })}
         </tbody>
-        <tfoot>
-          <tr><td colSpan="4">Trung bình</td><td>{metrics.avg.tat}</td><td>{metrics.avg.wt}</td><td>{metrics.avg.rt}</td></tr>
-        </tfoot>
+        <tfoot><tr><td colSpan="4">Trung bình</td><td>{metrics.avg.tat}</td><td>{metrics.avg.wt}</td><td>{metrics.avg.rt}</td></tr></tfoot>
       </table>
       <div className="stats">
         <div><span>CPU utilization</span><b>{metrics.cpuUtil}%</b></div>
